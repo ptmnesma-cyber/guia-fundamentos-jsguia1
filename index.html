@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundamentos de JavaScript - Guía Práctica</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+    pre {
+      background-color: #181a1f;
+      color: #e6edf3;
+      padding: 14px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .consola {
+      background-color: #111;
+      color: #7ee787;
+      font-family: Consolas, monospace;
+      padding: 12px;
+      border-radius: 6px;
+      min-height: 52px;
+      white-space: pre-line;
+      font-size: 14px;
+    }
+    .menu-lateral {
+      position: sticky;
+      top: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+      <span class="navbar-brand mb-0 h1">Fundamentos de JavaScript</span>
+      <span class="text-light small">Práctica con Bootstrap 5</span>
+    </div>
+  </nav>
+
+  <div class="container pb-5">
+    <div class="row">
+
+      <div class="col-md-3 mb-4">
+        <div class="list-group menu-lateral">
+          <a href="#previa" class="list-group-item list-group-item-action">0. JS en HTML</a>
+          <a href="#variables" class="list-group-item list-group-item-action">1. Variables</a>
+          <a href="#aritmeticos" class="list-group-item list-group-item-action">2. Operadores aritméticos</a>
+          <a href="#logicos" class="list-group-item list-group-item-action">3. Operadores lógicos</a>
+          <a href="#condiciones" class="list-group-item list-group-item-action">4. if / else if / else</a>
+          <a href="#switch" class="list-group-item list-group-item-action">5. switch y case</a>
+          <a href="#arrays" class="list-group-item list-group-item-action">6. Arrays</a>
+        </div>
+      </div>
+
+      <div class="col-md-9">
+
+        <!-- Sección previa -->
+        <section id="previa" class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4 card-title">Cómo agregar JavaScript a un documento HTML</h2>
+            <p>
+              Puedes poner JavaScript dentro de una etiqueta <code>&lt;script&gt;</code> en el <code>&lt;head&gt;</code> (mejor con <code>defer</code> para que espere al HTML),
+              al final del <code>&lt;body&gt;</code> cuando ya cargaron los elementos de la página, o en un archivo aparte con <code>&lt;script src="archivo.js"&gt;&lt;/script&gt;</code>.
+              En proyectos reales conviene usar archivo externo para mantener el código ordenado y reutilizable.
+            </p>
+<pre><code>&lt;!-- En el head --&gt;
+&lt;script src="app.js" defer&gt;&lt;/script&gt;
+
+&lt;!-- Al final del body --&gt;
+&lt;script&gt;
+  console.log("Cargado al final del body");
+&lt;/script&gt;
+
+&lt;!-- Archivo externo --&gt;
+&lt;script src="js/script.js"&gt;&lt;/script&gt;</code></pre>
+            <button class="btn btn-primary btn-sm mt-3" onclick="probarPrevia()">Ver resultado</button>
+            <div id="res-previa" class="consola mt-2">Listo para probar...</div>
+          </div>
+        </section>
+
+        <!-- 1. Variables -->
+        <section id="variables" class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4 card-title">1. Declaración de variables en JavaScript</h2>
+            <p>
+              <code>let</code> crea variables que pueden cambiar de valor y viven dentro de un bloque; <code>const</code> crea valores fijos que no se reasignan;
+              <code>var</code> es la forma vieja y tiene alcance de función, por eso hoy se prefiere <code>let</code> o <code>const</code>.
+              Los nombres empiezan con letra, <code>_</code> o <code>$</code>, no llevan espacios ni empiezan por número, y distinguen mayúsculas de minúsculas.
+            </p>
+<pre><code>const curso = "JavaScript";
+let nivel = 1;
+let nota = 17.5;
+let aprobado = true;
+let sinDefinir;
+let vacio = null;
+
+console.log(curso, typeof curso);
+console.log(nivel, typeof nivel);
+console.log(aprobado, typeof aprobado);
+console.log(sinDefinir, vacio);</code></pre>
+            <button class="btn btn-primary btn-sm mt-3" onclick="probarVariables()">Ejecutar ejemplo</button>
+            <div id="res-variables" class="consola mt-2">Listo para probar...</div>
+          </div>
+        </section>
+
+        <!-- 2. Operadores aritméticos -->
+        <section id="aritmeticos" class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4 card-title">2. Operadores aritméticos</h2>
+            <p>
+              Sirven para hacer cuentas: suma (<code>+</code>), resta (<code>-</code>), multiplicación (<code>*</code>), división (<code>/</code>),
+              residuo de división o módulo (<code>%</code>) y potencia (<code>**</code>). También existen <code>++</code> y <code>--</code> para sumar o restar 1.
+            </p>
+<pre><code>let precio = 40;
+let unidades = 2;
+let totalCompra = precio * unidades;
+let sobrante = 15 % 4;
+let cuadrado = 5 ** 2;
+
+let contador = 3;
+contador++;
+contador--;</code></pre>
+            <button class="btn btn-primary btn-sm mt-3" onclick="probarAritmeticos()">Calcular</button>
+            <div id="res-aritmeticos" class="consola mt-2">Listo para probar...</div>
+          </div>
+        </section>
+
+        <!-- 3. Operadores lógicos -->
+        <section id="logicos" class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4 card-title">3. Operadores lógicos</h2>
+            <p>
+              Junto con comparaciones como <code>&gt;=</code>, <code>&lt;</code> o <code>===</code>, permiten evaluar varias cosas a la vez:
+              <code>&amp;&amp;</code> pide que todo sea verdadero; <code>||</code> pide que al menos uno sea verdadero; y <code>!</code> niega el resultado.
+            </p>
+<pre><code>let edad = 19;
+let tieneCedula = true;
+let tienePase = false;
+
+let entradaGeneral = edad >= 18 && tieneCedula;
+let accesoEspecial = tieneCedula || tienePase;
+let sinAcceso = !entradaGeneral;</code></pre>
+            <button class="btn btn-primary btn-sm mt-3" onclick="probarLogicos()">Evaluar</button>
+            <div id="res-logicos" class="consola mt-2">Listo para probar...</div>
+          </div>
+        </section>
+
+        <!-- 4. Condiciones simples -->
+        <section id="condiciones" class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4 card-title">4. Condiciones simples (if, else if, else)</h2>
+            <p>
+              Con <code>if</code> se revisa una condición; si no se cumple, pasa a los <code>else if</code> en orden; si ninguno aplica, entra en <code>else</code>.
+            </p>
+<pre><code>let temperatura = 29;
+
+if (temperatura >= 32) {
+  console.log("Hace bastante calor");
+} else if (temperatura >= 22) {
+  console.log("Clima agradable");
+} else {
+  console.log("Está fresco");
+}</code></pre>
+            <div class="row g-2 align-items-center mt-2">
+              <div class="col-auto">
+                <label for="tempInput" class="col-form-label col-form-label-sm">Temperatura (°C):</label>
+              </div>
+              <div class="col-auto">
+                <input type="number" id="tempInput" class="form-control form-control-sm" value="29">
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-primary btn-sm" onclick="probarCondiciones()">Comprobar</button>
+              </div>
+            </div>
+            <div id="res-condiciones" class="consola mt-2">Listo para probar...</div>
+          </div>
+        </section>
+
+        <!-- 5. Switch y case -->
+        <section id="switch" class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4 card-title">5. Estructura switch y case</h2>
+            <p>
+              Compara un valor con distintos <code>case</code>. El <code>break</code> corta el bloque para que no siga bajando a otros casos, y <code>default</code> se usa si ninguno coincide.
+            </p>
+<pre><code>let dia = "lunes";
+
+switch (dia) {
+  case "lunes":
+    console.log("Inicio de semana");
+    break;
+  case "viernes":
+    console.log("Casi fin de semana");
+    break;
+  default:
+    console.log("Día normal");
+}</code></pre>
+            <div class="row g-2 align-items-center mt-2">
+              <div class="col-auto">
+                <select id="diaSelect" class="form-select form-select-sm">
+                  <option value="lunes">lunes</option>
+                  <option value="viernes">viernes</option>
+                  <option value="sabado">sabado</option>
+                </select>
+              </div>
+              <div class="col-auto">
+                <button class="btn btn-primary btn-sm" onclick="probarSwitch()">Probar switch</button>
+              </div>
+            </div>
+            <div id="res-switch" class="consola mt-2">Listo para probar...</div>
+          </div>
+        </section>
+
+        <!-- 6. Arrays -->
+        <section id="arrays" class="card mb-4">
+          <div class="card-body">
+            <h2 class="h4 card-title">6. Manejo de Arrays (Arreglos)</h2>
+            <p>
+              Un array guarda una lista ordenada de elementos empezando desde el índice <code>0</code>. Con <code>.length</code> sabes cuántos tiene,
+              <code>.push()</code> añade al final, <code>.pop()</code> quita el último y con un ciclo puedes recorrer cada elemento.
+            </p>
+<pre><code>let frutas = ["Mango", "Cambur", "Fresa"];
+console.log(frutas[0]);
+console.log("Total:", frutas.length);
+
+frutas.push("Pera");
+frutas.pop();
+
+for (let i = 0; i &lt; frutas.length; i++) {
+  console.log(i + " -> " + frutas[i]);
+}</code></pre>
+            <button class="btn btn-primary btn-sm mt-3" onclick="probarArrays()">Ejecutar array</button>
+            <div id="res-arrays" class="consola mt-2">Listo para probar...</div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-light text-center py-3">
+    <small>Guía de fundamentos de JavaScript - Bootstrap 5</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function probarPrevia() {
+      document.getElementById("res-previa").textContent =
+        "Script ejecutado correctamente. Elementos en el body listos.";
+    }
+
+    function probarVariables() {
+      const curso = "JavaScript";
+      let nivel = 1;
+      let nota = 17.5;
+      let aprobado = true;
+      let sinDefinir;
+      let vacio = null;
+
+      document.getElementById("res-variables").textContent =
+        `curso: ${curso} (${typeof curso})\n` +
+        `nivel: ${nivel} (${typeof nivel})\n` +
+        `nota: ${nota} (${typeof nota})\n` +
+        `aprobado: ${aprobado} (${typeof aprobado})\n` +
+        `sinDefinir: ${sinDefinir} | vacio: ${vacio}`;
+    }
+
+    function probarAritmeticos() {
+      let precio = 40;
+      let unidades = 2;
+      let totalCompra = precio * unidades;
+      let sobrante = 15 % 4;
+      let cuadrado = 5 ** 2;
+
+      let contador = 3;
+      contador++;
+      let despuesDeSumar = contador;
+      contador--;
+
+      document.getElementById("res-aritmeticos").textContent =
+        `Total compra (40 * 2): ${totalCompra}\n` +
+        `Residuo (15 % 4): ${sobrante}\n` +
+        `Potencia (5 ** 2): ${cuadrado}\n` +
+        `Contador tras ++: ${despuesDeSumar}, tras --: ${contador}`;
+    }
+
+    function probarLogicos() {
+      let edad = 19;
+      let tieneCedula = true;
+      let tienePase = false;
+
+      let entradaGeneral = edad >= 18 && tieneCedula;
+      let accesoEspecial = tieneCedula || tienePase;
+      let sinAcceso = !entradaGeneral;
+
+      document.getElementById("res-logicos").textContent =
+        `edad >= 18 && tieneCedula -> ${entradaGeneral}\n` +
+        `tieneCedula || tienePase -> ${accesoEspecial}\n` +
+        `!entradaGeneral -> ${sinAcceso}`;
+    }
+
+    function probarCondiciones() {
+      let temperatura = Number(document.getElementById("tempInput").value);
+      let mensaje = "";
+
+      if (temperatura >= 32) {
+        mensaje = "Hace bastante calor";
+      } else if (temperatura >= 22) {
+        mensaje = "Clima agradable";
+      } else {
+        mensaje = "Está fresco";
+      }
+
+      document.getElementById("res-condiciones").textContent =
+        `Temperatura: ${temperatura}°C -> ${mensaje}`;
+    }
+
+    function probarSwitch() {
+      let dia = document.getElementById("diaSelect").value;
+      let texto = "";
+
+      switch (dia) {
+        case "lunes":
+          texto = "Inicio de semana";
+          break;
+        case "viernes":
+          texto = "Casi fin de semana";
+          break;
+        default:
+          texto = "Día normal";
+      }
+
+      document.getElementById("res-switch").textContent = `${dia}: ${texto}`;
+    }
+
+    function probarArrays() {
+      let frutas = ["Mango", "Cambur", "Fresa"];
+      let salida = [];
+
+      salida.push("Primero (índice 0): " + frutas[0]);
+      salida.push("Longitud inicial: " + frutas.length);
+
+      frutas.push("Pera");
+      let quitada = frutas.pop();
+      salida.push("Se agregó Pera y se quitó con pop(): " + quitada);
+
+      for (let i = 0; i < frutas.length; i++) {
+        salida.push("Índice " + i + ": " + frutas[i]);
+      }
+
+      document.getElementById("res-arrays").textContent = salida.join("\n");
+    }
+  </script>
+</body>
+</html>
